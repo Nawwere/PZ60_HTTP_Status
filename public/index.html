@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTTP Status Lab</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <span class="eyebrow"></span>
+        <h1>HTTP Status Lab</h1>
+      </header>
+      <section class="grid">
+        <article class="panel">
+          <h2>GET-запрос</h2>
+          <label for="endpoint">Ответ сервера</label>
+          <select id="endpoint">
+            <option value="/api/status/200">200 — OK</option>
+            <option value="/api/status/204">204 — No Content</option>
+            <option value="/api/status/302">302 — Redirect</option>
+            <option value="/api/status/400">400 — Bad Request</option>
+            <option value="/api/status/404">404 — Not Found</option>
+            <option value="/api/status/500">500 — Internal Server Error</option>
+          </select>
+          <button id="send-get">Отправить GET</button>
+        </article>
+        <article class="panel">
+          <h2>POST-запрос</h2>
+          <label for="item-name">Название записи</label>
+          <input
+            id="item-name"
+            placeholder="Например, отчёт"
+            autocomplete="off"
+          />
+          <button id="send-post">Отправить POST</button>
+        </article>
+      </section>
+      <section class="panel result" aria-live="polite">
+        <div class="result-heading">
+          <h2>Результат</h2>
+          <span id="badge" class="badge">Ожидание</span>
+        </div>
+        <p id="status-text">Выберите запрос.</p>
+        <pre id="response-body">Ответ появится здесь.</pre>
+        <p id="request-info" class="hint"></p>
+      </section>
+    </main>
+  </body>
+</html>
