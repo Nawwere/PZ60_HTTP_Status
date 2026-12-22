@@ -22,7 +22,13 @@ getButton.addEventListener("click", async () => {
   // TODO 2: проверьте response.ok, status и redirected.
   // TODO 3: для 204 не вызывайте response.json(); для остальных прочитайте JSON.
   // TODO 4: покажите результат через showResult, обработайте исключение try/catch.
-  statusText.textContent = "Допишите обработчик GET в app.js";
+  try {
+    const response = await fetch(endpoint.value);
+    const payload = response.status === 204 ? "Тело ответа отсутствует" : await response.json();
+    showResult(response.status, payload, response.ok, response.redirected ? "Перенаправление: " + response.url : "");
+  } catch (error) {
+    showResult("Сеть", error.message, false, "Сетевая ошибка: ответ не получен");
+  }
 });
 
 postButton.addEventListener("click", async () => {
