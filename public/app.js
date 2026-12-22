@@ -35,5 +35,12 @@ postButton.addEventListener("click", async () => {
   // TODO 5: выполните POST /api/items с JSON {name: itemName.value}.
   // Используйте method, headers и body: JSON.stringify(...).
   // TODO 6: покажите 201 при успехе и 400 при ошибке.
-  statusText.textContent = "Допишите обработчик POST в app.js";
+  try {
+    const response = await fetch("/api/items", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: itemName.value }) });
+    const payload = await response.json();
+    showResult(response.status, payload, response.ok);
+  } catch (error) {
+    showResult("Сеть", error.message, false, "Сетевая ошибка: ответ не получен");
+  }
+  
 });
